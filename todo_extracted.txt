@@ -1,0 +1,152 @@
+CrowdSense – Updated Development ToIDo (AG /
+Google Antigravity)
+Phase 1: Project Setup
+•
+Initialize Next.js 14 project (App Router, TypeScript, Tailwind CSS)
+•
+Install & configure Shadcn UI component library
+•
+Install Clerk authentication (@clerk/nextjs) + middleware
+•
+Install Mongoose/MongoDB and create lib/mongodb.ts
+•
+Install Mapbox GL, react-map-gl, lucide-react
+•
+Create .env.example with all required API key placeholders
+•
+Wrap root layout with ClerkProvider
+•
+Install zod for schema validation
+•
+Install react-hook-form for forms
+Phase 2: Design System & Global Styles
+•
+Set up color system (Primary #111111, Secondary #6B7280, Background #F9FAFB, Cards
+#FFFFFF, crowd indicator colors)
+•
+Configure typography using Inter font and defined heading/body scales
+•
+Define spacing scale tokens (4px, 8px, 16px, 24px, 32px)
+•
+Set up global CSS variables, shadows, border-radius tokens
+•
+Build animation system (hover translateY(-4px), button scale(1.02), 200ms durations)
+Phase 3: Reusable Components
+•
+Place Card (image, name, crowd indicator, category, explore button)
+•
+Experience Card (image, name, duration, price)
+•
+Route Card (origin → destination, distance, time)
+•
+Weather Card (OpenWeather API)
+•
+Crowd Indicator component (green/yellow/red dot + label)
+•
+CTA Buttons (primary + secondary)
+•
+Section Header component
+•
+Itinerary Block component
+•
+Search Bar component
+•
+Filter Chips component
+
+---PAGE BREAK---
+•
+Modal / Dialog component
+Phase 4: Navigation
+•
+Logo and main navigation links (Explore, Trips, Experiences, Map, Blog)
+•
+Login / Sign Up integration with Clerk
+•
+Mobile responsive hamburger menu
+•
+Sticky navbar with scroll shadow
+Phase 5: Pages
+•
+Home Page (Hero, Floating Cards, How It Works, Popular Attractions, Itinerary Preview,
+Footer)
+•
+Explore Page (search bar, filters, place card grid)
+•
+Place Detail Page (hero image, details, crowd indicator, nearby places, add to trip)
+•
+Trips Page (basic itinerary generator based on distance ordering)
+•
+Experiences Page (local activity listings)
+•
+Map Page (interactive Mapbox map with place pins)
+•
+Blog Page (connected to CMS like Sanity or MDX)
+•
+User Account Page (saved trips, bookmarks, itinerary edits)
+Phase 6: Database Models
+•
+Users collection (id, name, email, savedTrips, preferences)
+•
+Places collection (name, slug, category, lat/lng, address, description, images, crowdLevel,
+rating, openingHours, ticketPrice, bestVisitTime)
+•
+Trips collection (tripName, userId, days, places, routeData, createdAt, updatedAt)
+•
+Experiences collection (title, price, duration, provider)
+Phase 7: Seed Data
+•
+Add initial Patna places (Golghar, Patna Museum, Mahavir Mandir, Buddha Smriti Park,
+Nalanda University, Rajgir, Gandhi Maidan)
+•
+Include images, coordinates, descriptions, and crowd tags
+Phase 8: Backend API Routes
+
+---PAGE BREAK---
+•
+GET /api/places – list places with filters
+•
+GET /api/places/[id] – single place detail
+•
+GET /api/trips – user's saved trips
+•
+POST /api/trips – create new trip
+•
+GET /api/crowd/[placeId] – crowd level data
+•
+GET /api/weather – Patna weather proxy
+•
+GET /api/experiences – list experiences
+Phase 9: External APIs
+•
+Mapbox (maps, directions API, geocoding API)
+•
+OpenWeather API (weather card)
+Phase 10: Trip Engine Logic
+•
+Distance calculation between selected places
+•
+Sort places to minimize travel time
+•
+Generate day-by-day itinerary
+Phase 11: SEO & Performance
+•
+Next.js meta tags and Open Graph
+•
+Structured data (TouristAttraction, LocalBusiness, Article)
+•
+Image optimization using next/image and Cloudinary
+•
+Google Analytics integration
+Phase 12: Deployment
+•
+Deploy on Vercel
+•
+Connect MongoDB Atlas
+•
+Configure Cloudinary for image storage
+•
+Set environment variables
+•
+Add Sentry for error monitoring
+
+---PAGE BREAK---
