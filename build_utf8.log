@@ -1,0 +1,43 @@
+﻿
+> crowdsense@0.1.0 build
+> next build
+
+  Γû▓ Next.js 14.2.35
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+node.exe : Failed to 
+compile.
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (Faile  
+  d to compile.:String) [   
+ ], RemoteException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+
+./src/app/map/page.tsx
+Module not found: Package 
+path . is not exported from 
+package C:\Users\ASUS\OneDri
+ve\Desktop\Crowdsense\node_m
+odules\react-map-gl (see 
+exports field in C:\Users\AS
+US\OneDrive\Desktop\Crowdsen
+se\node_modules\react-map-gl
+\package.json)
+
+https://nextjs.org/docs/mess
+ages/module-not-found
+
+
+> Build failed because of 
+webpack errors
