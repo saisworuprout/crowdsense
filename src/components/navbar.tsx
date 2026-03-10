@@ -14,7 +14,12 @@ const navLinks = [
     { href: "/blog", label: "Blog" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+    authSlot?: React.ReactNode;
+    mobileAuthSlot?: React.ReactNode;
+}
+
+export function Navbar({ authSlot, mobileAuthSlot }: NavbarProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -58,16 +63,7 @@ export function Navbar() {
 
                     {/* Auth Buttons */}
                     <div className="hidden md:flex items-center gap-3">
-                        <Link href="/sign-in">
-                            <Button variant="ghost" size="sm">
-                                Login
-                            </Button>
-                        </Link>
-                        <Link href="/sign-up">
-                            <Button size="sm" className="rounded-full px-5">
-                                Sign Up
-                            </Button>
-                        </Link>
+                        {authSlot}
                     </div>
 
                     {/* Mobile Menu Toggle */}
@@ -95,12 +91,7 @@ export function Navbar() {
                                 </Link>
                             ))}
                             <div className="flex gap-2 mt-3 px-4">
-                                <Link href="/sign-in" className="flex-1">
-                                    <Button variant="outline" className="w-full">Login</Button>
-                                </Link>
-                                <Link href="/sign-up" className="flex-1">
-                                    <Button className="w-full">Sign Up</Button>
-                                </Link>
+                                {mobileAuthSlot}
                             </div>
                         </div>
                     </div>
