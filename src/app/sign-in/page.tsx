@@ -1,6 +1,6 @@
 "use client";
 
-import { useSignIn } from "@clerk/nextjs";
+import { useSignIn } from "@clerk/nextjs/legacy";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -42,7 +42,8 @@ export default function SignInPage() {
         }
     };
 
-    const loginWithGoogle = async () => {
+    const loginWithGoogle = async (e: React.MouseEvent) => {
+        e.preventDefault();
         if (!signIn) return;
         setError("");
         try {
@@ -52,7 +53,11 @@ export default function SignInPage() {
                 redirectUrlComplete: "/",
             });
         } catch (err: any) {
-            setError(err.errors?.[0]?.message || "Google sign in failed.");
+            console.error("Clerk Google OAuth Error:", err);
+            // Clerk throws an error if it redirects, which is expected. We only set error if it's a real failure
+            if (err.errors) {
+               setError(err.errors?.[0]?.message || "Google sign in failed.");
+            }
         }
     };
 
@@ -89,6 +94,12 @@ export default function SignInPage() {
                         Welcome back! Please enter your details.
                     </p>
                 </div>
+
+                {!isLoaded && (
+                    <div className="mb-4 p-3 bg-yellow-500/20 border border-yellow-500/50 rounded-lg text-yellow-100 text-sm text-center">
+                        Loading authentication securely...
+                    </div>
+                )}
 
                 {error && (
                     <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-100 text-sm text-center">
@@ -190,7 +201,7 @@ export default function SignInPage() {
                         </button>
                     </div>
                     <p className="text-white/70 text-sm font-normal text-center mt-10">
-                        Don't have an account?
+                        Don&apos;t have an account?
                         <Link
                             className="text-[#ec5b13] font-bold hover:underline ml-1"
                             href="/sign-up"

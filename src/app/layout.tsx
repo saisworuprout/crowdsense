@@ -7,8 +7,9 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Show, UserButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -57,8 +58,12 @@ export default function RootLayout({
             authSlot={
               <>
                 <Show when="signed-out">
-                  <SignInButton />
-                  <SignUpButton />
+                  <Link href="/sign-in">
+                    <Button variant="ghost">Sign In</Button>
+                  </Link>
+                  <Link href="/sign-up">
+                    <Button className="bg-[#ec5b13] hover:bg-[#ec5b13]/90 text-white">Sign Up</Button>
+                  </Link>
                 </Show>
                 <Show when="signed-in">
                   <UserButton />
@@ -69,8 +74,12 @@ export default function RootLayout({
               <>
                 <Show when="signed-out">
                   <div className="flex w-full gap-2 *:flex-1">
-                    <SignInButton />
-                    <SignUpButton />
+                    <Link href="/sign-in" className="flex-1">
+                      <Button variant="outline" className="w-full">Sign In</Button>
+                    </Link>
+                    <Link href="/sign-up" className="flex-1">
+                      <Button className="w-full bg-[#ec5b13] hover:bg-[#ec5b13]/90 text-white">Sign Up</Button>
+                    </Link>
                   </div>
                 </Show>
                 <Show when="signed-in">

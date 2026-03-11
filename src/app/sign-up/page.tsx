@@ -1,6 +1,6 @@
 "use client";
 
-import { useSignUp, useSignIn } from "@clerk/nextjs";
+import { useSignUp, useSignIn } from "@clerk/nextjs/legacy";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -65,7 +65,8 @@ export default function SignUpPage() {
         }
     };
 
-    const loginWithGoogle = async () => {
+    const loginWithGoogle = async (e: React.MouseEvent) => {
+        e.preventDefault();
         if (!signIn) return;
         setError("");
         try {
@@ -75,7 +76,11 @@ export default function SignUpPage() {
                 redirectUrlComplete: "/",
             });
         } catch (err: any) {
-            setError(err.errors?.[0]?.message || "Google sign in failed.");
+            console.error("Clerk Google OAuth Error:", err);
+            // Clerk throws an error if it redirects
+            if (err.errors) {
+               setError(err.errors?.[0]?.message || "Google sign in failed.");
+            }
         }
     };
 
@@ -137,7 +142,7 @@ export default function SignUpPage() {
                             <>
                                 <h1 className="text-white text-3xl font-bold text-center">Verify Email</h1>
                                 <p className="text-slate-200 text-sm mt-2 text-center">
-                                    We've sent a code to your email
+                                    We&apos;ve sent a code to your email
                                 </p>
                             </>
                         ) : (
@@ -149,6 +154,12 @@ export default function SignUpPage() {
                             </>
                         )}
                     </div>
+
+                    {!isLoaded && (
+                        <div className="mb-4 p-3 bg-yellow-500/20 border border-yellow-500/50 rounded-lg text-yellow-100 text-sm text-center">
+                            Loading authentication securely...
+                        </div>
+                    )}
 
                     {error && (
                         <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-200 text-sm text-center">
